@@ -15,9 +15,15 @@ that mapping in CI.
 
 ## Install
 
+Published on the Elm package registry:
+[package.elm-lang.org/packages/alexbruf/elm-cally/latest](https://package.elm-lang.org/packages/alexbruf/elm-cally/latest)
+
 ```sh
 elm install alexbruf/elm-cally
 ```
+
+Module docs for every exposed module live on that page. Also include
+`cally.css` (from this repo) in your page for the default look.
 
 ## Usage
 
