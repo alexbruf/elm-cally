@@ -31,6 +31,10 @@
     "@axe-core/playwright": "^4.10.0"
   },
   "trustedDependencies": [
+    "elm",
+    "elm-format",
+    "elm-review",
+    "elm-test",
     "elmi-to-json"
   ]
 }

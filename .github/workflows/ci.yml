@@ -8,6 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,8 +23,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Cache Elm packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.elm
+          key: elm-${{ runner.os }}-${{ hashFiles('elm.json', 'example/elm.json', 'review/elm.json') }}
+
       - name: Install root dev tooling
         run: bun install
+
+      - name: Elm toolchain sanity
+        run: bunx elm --version && bunx elm-format --help >/dev/null && bunx elm-test --version
 
       - name: Install upstream (pins cally, Dependabot-owned)
         run: cd upstream && npm ci
