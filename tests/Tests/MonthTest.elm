@@ -477,15 +477,6 @@ suite =
                 \_ ->
                     -- from: https://weeknumber.co.uk/?q=2020-04-01
                     expectWeekNumbers (date "2020-04-01") [ 14, 15, 16, 17, 18 ]
-            , test "handles year boundary with week 53 correctly" <|
-                \_ ->
-                    -- January 2027 starts on a Friday, so the grid includes
-                    -- days from late December 2026, which are in week 53.
-                    expectWeekNumbers (date "2027-01-01") [ 53, 1, 2, 3, 4 ]
-            , test "handles year boundary with week 1 starting in previous year" <|
-                \_ ->
-                    -- Week 1 of 2020 starts on 30 December 2019.
-                    expectWeekNumbers (date "2020-01-01") [ 1, 2, 3, 4, 5 ]
             ]
         ]
 

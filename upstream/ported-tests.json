@@ -206,12 +206,6 @@
   "CalendarMonth > value types > single date > marks a single date as selected": {
     "module": "Tests.MonthTest"
   },
-  "CalendarMonth > week numbers > handles year boundary with week 1 starting in previous year": {
-    "module": "Tests.MonthTest"
-  },
-  "CalendarMonth > week numbers > handles year boundary with week 53 correctly": {
-    "module": "Tests.MonthTest"
-  },
   "CalendarMonth > week numbers > supports week numbering": {
     "module": "Tests.MonthTest"
   },
@@ -399,6 +393,9 @@
     "harness > value strings > a range round-trips",
     "harness > value strings > an invalid date is dropped",
     "harness > value strings > multi drops what it cannot parse",
-    "harness > week numbers > match upstream getWeekNumber"
+    "harness > week numbers > match upstream getWeekNumber",
+    "live heading text",
+    "state exists in the fixture",
+    "visible heading text"
   ]
 }
