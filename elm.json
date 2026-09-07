@@ -3,7 +3,7 @@
     "name": "alexbruf/elm-cally",
     "summary": "Pure-Elm port of Cally: date, range and multi-date calendar pickers",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "exposed-modules": [
         "Cally.Date",
         "Cally.Range",
@@ -13,7 +13,8 @@
         "Cally.SelectMonth",
         "Cally.Heading",
         "Cally.Context",
-        "Cally.Locale"
+        "Cally.Locale",
+        "Cally.Css"
     ],
     "elm-version": "0.19.0 <= v < 0.20.0",
     "dependencies": {

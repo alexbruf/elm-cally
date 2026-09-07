@@ -16,14 +16,16 @@ that mapping in CI.
 ## Install
 
 Published on the Elm package registry:
-[package.elm-lang.org/packages/alexbruf/elm-cally/latest](https://package.elm-lang.org/packages/alexbruf/elm-cally/latest)
+[package.elm-lang.org/packages/alexbruf/elm-cally/1.1.0](https://package.elm-lang.org/packages/alexbruf/elm-cally/1.1.0)
 
 ```sh
 elm install alexbruf/elm-cally
 ```
 
-Module docs for every exposed module live on that page. Also include
-`cally.css` (from this repo) in your page for the default look.
+Module docs for every exposed module live on that page. For the default
+look, add the stylesheet: `Cally.Css.stylesheet` ships it inside the
+package (see [Styling](#styling)), and `cally.css` at the root of this
+repo is the same bytes as a file.
 
 ## Usage
 
@@ -99,8 +101,37 @@ year/month picker. See `CLAUDE.md` for the full API contract and
 
 ### Styling
 
-Include `cally.css` (at the package root) to get Cally's default look. It
-is a translation of Cally's own shadow-DOM stylesheet into plain CSS: no
+The default look is one stylesheet. Since 1.1.0 it ships **inside the
+package** as `Cally.Css.stylesheet`, a plain `String`, because the Elm
+package registry only distributes `src/`, `elm.json`, `README.md` and
+`LICENSE` -- a file at the repository root can never reach you through
+`elm install`.
+
+Put it on the page with a `<style>` node:
+
+```elm
+import Cally.Css
+import Html exposing (Html, node, text)
+
+view : Model -> Html Msg
+view model =
+    Html.div []
+        [ node "style" [] [ text Cally.Css.stylesheet ]
+        , Cally.Date.view config model.value model.picker [ Month.view { offset = 0 } ]
+        ]
+```
+
+The rules are global (they target element names and `part` attributes), so
+render that node once, anywhere in the tree. `Cally.Css.version` is the
+package version the string was generated from -- a useful cache key if a
+build step writes it out to a real `.css` file instead.
+
+`cally.css` at the repository root is the same bytes, kept in sync by
+`scripts/gen-css-module.mjs` and checked in CI, so a build pipeline that
+prefers a file can still copy it (that is what `example/` does).
+
+The stylesheet is a translation of Cally's own shadow-DOM stylesheet into
+plain CSS: no
 shadow DOM means no `::part()`, so `:host` becomes the element name and
 `::part(x)` becomes the attribute selector `[part~="x"]`, which matches
 space-separated `part` tokens exactly the way `::part()` does. If you
@@ -132,6 +163,8 @@ bunx elm-test                    # Layer 1: elm-test (Test.Html.Query/Event)
 bunx elm-review                  # jfmengels standard config
 bunx elm-format --validate src tests example/src
 bunx elm make --docs=docs.json
+bun run css:generate                             # cally.css -> src/Cally/Css.elm (committed)
+bun run css:check                                # fail if src/Cally/Css.elm is stale
 
 node upstream/scripts/list-upstream-tests.mjs    # print every upstream describe/it title
 node upstream/scripts/generate-ported-tests.mjs  # regenerate upstream/ported-tests.json from tests/

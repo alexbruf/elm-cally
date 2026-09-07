@@ -41,6 +41,9 @@ jobs:
       - name: Fetch upstream cally source
         run: bun run upstream:fetch
 
+      - name: Stylesheet module in sync (cally.css -> src/Cally/Css.elm)
+        run: bun run css:check
+
       - name: elm make
         run: bun run build
 

@@ -13,6 +13,8 @@ bunx elm-test
 bunx elm-review
 bunx elm-format --validate src tests example/src
 bunx elm make --docs=docs.json
+bun run css:generate                            # cally.css -> src/Cally/Css.elm (COMMITTED, generated)
+bun run css:check                               # fails if src/Cally/Css.elm is stale
 node upstream/scripts/list-upstream-tests.mjs  # prints every upstream "describe > it" title
 node upstream/scripts/generate-ported-tests.mjs  # regenerates upstream/ported-tests.json from tests/
 node upstream/scripts/check-coverage.mjs        # fails if any upstream title is unmapped
@@ -60,6 +62,8 @@ src/Cally/Internal/Page.elm    pagination
 src/Cally/Internal/Value.elm   value string parse/format
 src/Cally/Internal/Base.elm    shared picker plumbing (base view, focus ids, shared update helpers)
 cally.css                      upstream styles.ts translated: :host -> element name, ::part(x) -> [part~="x"]
+src/Cally/Css.elm              GENERATED from cally.css by scripts/gen-css-module.mjs. Never hand-edit
+scripts/gen-css-module.mjs     cally.css + elm.json version -> src/Cally/Css.elm; --check fails when stale
 tests/Tests/*.elm              elm-test, upstream titles verbatim
 tests-browser/                 Playwright (Chromium), runs against example/
 example/                       demo app, Playwright fixture, served statically
@@ -68,7 +72,7 @@ docs/migrate-css.md            ::part() -> [part~=] rewrite regex
 .github/                       dependabot.yml, workflows/ci.yml, workflows/cally-bump.md (+ .lock.yml)
 ```
 
-Exposed modules: `Cally.Date`, `Cally.Range`, `Cally.Multi`, `Cally.Month`, `Cally.SelectYear`, `Cally.SelectMonth`, `Cally.Heading`, `Cally.Context`, `Cally.Locale`. `Cally.Internal.*` stay unexposed; tests import them directly.
+Exposed modules: `Cally.Date`, `Cally.Range`, `Cally.Multi`, `Cally.Month`, `Cally.SelectYear`, `Cally.SelectMonth`, `Cally.Heading`, `Cally.Context`, `Cally.Locale`, `Cally.Css`. `Cally.Internal.*` stay unexposed; tests import them directly.
 
 Dependencies: `elm/core`, `elm/html`, `elm/json`, `elm/browser`, `elm/time`, `justinmimbs/date`. Test: `elm-explorations/test`. Nothing else.
 
@@ -162,6 +166,10 @@ view : { formatMonth : MonthFormat } -> Context msg -> Html msg   -- SelectMonth
 -- Cally.Heading
 view : HeadingFormat -> Context msg -> Html msg          -- <calendar-heading part="heading">text</calendar-heading>
 format : HeadingFormat -> Locale -> Page -> String
+
+-- Cally.Css (GENERATED from cally.css; no hand-edits)
+stylesheet : String    -- the full contents of cally.css, byte for byte
+version : String       -- the elm.json version it was generated from, e.g. "1.1.0"
 ```
 
 Consumers write:
@@ -174,6 +182,13 @@ Cally.Date.view config value model
 ```
 
 Children are functions of `Context` so they can be placed in any DOM order, which is how upstream's light-DOM slotting works. A plain `Html msg` child is `always someHtml`.
+
+## Shipping the stylesheet (`Cally.Css`, since 1.1.0)
+
+- The Elm registry publishes only `src/`, `elm.json`, `README.md` and `LICENSE`. `cally.css` at the repo root therefore never reaches a consumer through `elm install`, which is why `Cally.Css.stylesheet` exists: the same bytes as an Elm `String`, for a `<style>` node or a build step.
+- `cally.css` stays the source of truth. `scripts/gen-css-module.mjs` renders it into `src/Cally/Css.elm`; the module is committed and `bun run css:check` (first step of `bun run ci`, and a CI step of its own) fails when the two drift. Never hand-edit `src/Cally/Css.elm`.
+- Escaping into the `"""..."""` literal: every `\` becomes `\\`; a `"` is escaped only when it is the 2nd-or-later quote of a run or the final character, so no raw `""` (hence no `"""`) can occur while `[part~="day"]` stays readable. Decoding is the plain left-to-right inverse (`\\` -> `\`, `\"` -> `"`); elm-daisyui's `tools/gen-cally-css.js` relies on exactly that.
+- `Cally.Css.version` comes from `elm.json`, so `elm bump` makes the module stale on purpose: bump first, then `bun run css:generate`, then commit both.
 
 ## DOM ids (for focus)
 
@@ -206,6 +221,7 @@ These ids are additions to upstream markup; the parity fixture ignores ids.
 
 ## Status (2026-09-07)
 
+- 1.1.0 adds one exposed module, `Cally.Css` (minor bump confirmed by `elm bump`). Not published yet; `elm publish` is the human's call.
 - 120/120 upstream titles mapped: 116 ported, 4 skipped (3 `tests Intl output not reproduced` for de/fr locales, 1 pair of `is defined` atomico checks). elm-test 489 cases, Playwright 8 specs, parity 7 states, all green.
 - Not done locally: the synthetic 0.9.1 -> 0.9.2 Dependabot bump run of `cally-bump.md` (needs GitHub Actions plus the two Dependabot secrets from SPEC.md section 7). `elm publish` has no dry run; `elm make --docs` passing is the local proxy.
 - `cally.css` is byte-faithful to upstream, so it carries upstream's WCAG contrast failure on muted days (`opacity: 0.5`). `example/index.html` overrides that with `#6e6e6e` so the axe scan is clean. Do not "fix" it in `cally.css`.
