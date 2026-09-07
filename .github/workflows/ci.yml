@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Setup Node (for upstream/, npm ci)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install root dev tooling
+        run: bun install
+
+      - name: Install upstream (pins cally, Dependabot-owned)
+        run: cd upstream && npm ci
+
+      - name: Fetch upstream cally source
+        run: bun run upstream:fetch
+
+      - name: elm make
+        run: bun run build
+
+      - name: elm-format --validate
+        run: bun run format:check
+
+      - name: elm-test
+        run: bun run test
+
+      - name: elm-review
+        run: bun run review
+
+      - name: elm make --docs
+        run: bun run docs
+
+      - name: Coverage contract (every upstream test ported or skipped)
+        run: bun run coverage:check
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Capture parts (elm-cally, Playwright)
+        run: bun run parts:capture-elm
+
+      - name: Parts parity check (real Cally vs elm-cally)
+        run: bun run parts:check
+
+      - name: Playwright (Layer 2, example/)
+        run: bun run test:browser
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

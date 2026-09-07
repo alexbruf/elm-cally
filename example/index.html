@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>elm-cally demo</title>
+    <link rel="stylesheet" href="dist/cally.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+      }
+
+      section {
+        margin-bottom: 2.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .select-heading {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .focus-buttons {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      /* cally.css mutes outside/disallowed/disabled days with opacity: 0.5, which
+         is a byte-identical port of upstream and fails WCAG AA contrast (3.94:1).
+         The demo overrides it with an explicit AA-compliant grey (#6e6e6e, 5.0:1). */
+      calendar-month button:disabled,
+      calendar-month [part~="outside"],
+      calendar-month [part~="disallowed"] {
+        opacity: 1;
+        color: #6e6e6e;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="dist/main.js"></script>
+    <script>
+      Elm.Main.init({ node: document.getElementById("root") });
+    </script>
+  </body>
+</html>

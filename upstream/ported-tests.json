@@ -1,0 +1,404 @@
+{
+  "CalendarDate > a11y > controls > has a label for next page button": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > a11y > controls > has a label for previous page button": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > a11y > correctly labels a range of months": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > a11y > has a label for the group": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > allows customizing day parts": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > events > raises a change event": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > events > raises a focusday event": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > focus management > doesn't shift focus when interacting with next/prev buttons": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > focus management > moves focus to the selected date when clicking outside of the month": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > focus() > allows targeting different elements": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > focused date > can be changed via props": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > focused date > defaults to `value` if not set": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > focused date > defaults to today if no value set": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > focused date > updates as user navigates": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > grid > allows arbitrary DOM structure": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > is defined": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > keyboard interaction > can select a date in the future": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > keyboard interaction > can select a date in the past": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > keyboard interaction > supports navigating to disabled dates": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > localization > localizes heading": {
+    "skip": "tests Intl output not reproduced"
+  },
+  "CalendarDate > min/max support > disables next month button if same month and year as max": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > min/max support > disables prev month button if same month and year as min": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > mouse interaction > can select a date in the future": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > mouse interaction > can select a date in the past": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > multiple months > respects `months` when paginating": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > multiple months > supports multiple months": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > page by > months > can page by months": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > page by > months > handles focused date prop changing": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > page by > months > pages by number of months": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > page by > months > updates page as user navigates dates": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > page by > single > handles focused date prop changing": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > page by > single > pages by single month": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarDate > page by > single > updates page as user navigates dates": {
+    "module": "Tests.DateTest"
+  },
+  "CalendarMonth > a11y/ARIA requirements > grid > is labelled": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > a11y/ARIA requirements > grid > marks today": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > a11y/ARIA requirements > grid > uses a roving tab index": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > can show outside days": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > is defined": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > RTL > treats left arrow as next day": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > RTL > treats right arrow as previous day": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to disabled dates": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to end of week": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to next day ": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to next month": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to next week": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to next year": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to previous day": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to previous month": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to previous week": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to previous year": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can move focus to start of week": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > can select a date": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > cannot move focus outside of min/max range": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > keyboard interaction > cannot select a disabled date": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > localization > has configurable week day formatting": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > localization > localizes days and months": {
+    "skip": "tests Intl output not reproduced"
+  },
+  "CalendarMonth > localization > renders parts for each day corresponding to day number": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > min/max support > supports a max date": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > min/max support > supports a min date": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > min/max support > supports min and max dates": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > mouse interaction > can select a date": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > mouse interaction > cannot select a disallowed date": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > today support > supports today date": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > value types > multi date > handles an empty value": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > value types > multi date > marks multiple dates as selected": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > value types > range > handles an empty value": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > value types > range > marks a range as selected": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > value types > single date > handles an empty value": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > value types > single date > marks a single date as selected": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > week numbers > handles year boundary with week 1 starting in previous year": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > week numbers > handles year boundary with week 53 correctly": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMonth > week numbers > supports week numbering": {
+    "module": "Tests.MonthTest"
+  },
+  "CalendarMulti > events > raises a change event": {
+    "module": "Tests.MultiTest"
+  },
+  "CalendarMulti > focused date > defaults to the first date in the list if not set": {
+    "module": "Tests.MultiTest"
+  },
+  "CalendarMulti > grid > allows arbitrary DOM structure": {
+    "module": "Tests.MultiTest"
+  },
+  "CalendarMulti > is defined": {
+    "skip": "tests atomico/web-component mechanics"
+  },
+  "CalendarMulti > keyboard interaction > can select multiple days": {
+    "module": "Tests.MultiTest"
+  },
+  "CalendarMulti > mouse interaction > can select a multiple days": {
+    "module": "Tests.MultiTest"
+  },
+  "CalendarRange > events > raises a change event": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > events > raises a focusday event": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > events > raises rangestart and rangeend events": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > focused date > defaults to the first date in the range if not set": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > grid > allows arbitrary DOM structure": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > is defined": {
+    "skip": "tests atomico/web-component mechanics"
+  },
+  "CalendarRange > keyboard interaction > can select a range: end -> start": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > keyboard interaction > can select a range: start -> end": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > mouse interaction > can select a range: end -> start": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > mouse interaction > can select a range: start -> end": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > tentative date > can be cleared": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarRange > tentative date > can be set": {
+    "module": "Tests.RangeTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > can change the month": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > can change the year": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > can render month names in long format": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > can render month names in short format": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > centers years around current year when no min/max": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > constrains centered range when max is set": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > constrains centered range when min is set": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > does not disable months with valid days when min is not first of month": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > handles min and max dates": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > respects maxYears prop": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > respects min/max range when smaller than maxYears": {
+    "module": "Tests.SelectTest"
+  },
+  "CalendarSelectMonth / CalendarSelectYear > updates as the calendar changes": {
+    "module": "Tests.SelectTest"
+  },
+  "PlainDate > PlainDate.from > can parse Date objects": {
+    "module": "Tests.ValueTest"
+  },
+  "PlainDate > PlainDate.from > can parse strings": {
+    "module": "Tests.ValueTest"
+  },
+  "PlainDate > PlainDate.from > throws on invalid strings": {
+    "module": "Tests.ValueTest"
+  },
+  "PlainDate > PlainDate.toString > uses ISO format": {
+    "module": "Tests.ValueTest"
+  },
+  "PlainDate > add() > adds days": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > add() > adds months": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > add() > adds years": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > add() > constrains month": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > add() > constrains month negative": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > add() > constrains month when adding years": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > equals() > returns false when dates are not equal": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > equals() > returns true when dates are equal": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainDate > toPlainYearMonth() > returns a PlainYearMonth": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainYearMonth > add() > adds months": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainYearMonth > add() > adds years": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainYearMonth > equals() > returns false when dates are not equal": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainYearMonth > equals() > returns true when dates are equal": {
+    "module": "Tests.CalendarTest"
+  },
+  "PlainYearMonth > toPlainDate() > returns a PlainDate": {
+    "module": "Tests.CalendarTest"
+  },
+  "_unmatched": [
+    "harness > keyboard interaction > ArrowRight moves the focused date forward one day",
+    "harness > keyboard interaction > ArrowRight moves the roving tabindex forward one day",
+    "harness > locale matches ICU > a heading spanning months in one year shares the year",
+    "harness > locale matches ICU > a heading spanning years repeats the year",
+    "harness > locale matches ICU > a single month heading",
+    "harness > locale matches ICU > a year-only heading",
+    "harness > locale matches ICU > en-GB day label",
+    "harness > locale matches ICU > en-GB narrow weekdays",
+    "harness > locale matches ICU > en-GB pads a numeric month, en-US does not",
+    "harness > locale matches ICU > en-GB short weekdays",
+    "harness > locale matches ICU > en-GB shortens September to Sept, en-US to Sep",
+    "harness > locale matches ICU > en-US day label",
+    "harness > mouse interaction > a first click on a range starts one",
+    "harness > mouse interaction > clicking a day in a multi picker adds it",
+    "harness > mouse interaction > hovering while drawing a range describes itself",
+    "harness > mouse interaction > multi events describe themselves",
+    "harness > mouse interaction > selecting a day asks for focus",
+    "harness > mouse interaction > selecting a day fires onChange",
+    "harness > mouse interaction > the events describe themselves",
+    "harness > mouse interaction > today is selected as the focused day",
+    "harness > pagination > the previous button fires onPageChange with the new bounds",
+    "harness > pagination > the previous button moves the heading back a month",
+    "harness > pagination > the previous button moves the month heading back a month",
+    "harness > selectors > a day carries the parts Cally gives it",
+    "harness > selectors > a multi picker renders its element",
+    "harness > selectors > a range picker renders its element",
+    "harness > selectors > the month select is rendered by its label",
+    "harness > selectors > the next button is not disabled without a max",
+    "harness > selectors > the next button pages forward",
+    "harness > selectors > the previous button is disabled when the page holds min",
+    "harness > selectors > the selected day is the only pressed one",
+    "harness > selectors > the visible heading is the year alone",
+    "harness > selectors > the year select moves the focused date",
+    "harness > selectors > two months render two grids",
+    "harness > value strings > a date round-trips",
+    "harness > value strings > a half-parsed range is nothing",
+    "harness > value strings > a range round-trips",
+    "harness > value strings > an invalid date is dropped",
+    "harness > value strings > multi drops what it cannot parse",
+    "harness > week numbers > match upstream getWeekNumber"
+  ]
+}

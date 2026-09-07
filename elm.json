@@ -1,0 +1,30 @@
+{
+    "type": "package",
+    "name": "alexbruf/elm-cally",
+    "summary": "Pure-Elm port of Cally: date, range and multi-date calendar pickers",
+    "license": "MIT",
+    "version": "1.0.0",
+    "exposed-modules": [
+        "Cally.Date",
+        "Cally.Range",
+        "Cally.Multi",
+        "Cally.Month",
+        "Cally.SelectYear",
+        "Cally.SelectMonth",
+        "Cally.Heading",
+        "Cally.Context",
+        "Cally.Locale"
+    ],
+    "elm-version": "0.19.0 <= v < 0.20.0",
+    "dependencies": {
+        "elm/browser": "1.0.0 <= v < 2.0.0",
+        "elm/core": "1.0.0 <= v < 2.0.0",
+        "elm/html": "1.0.0 <= v < 2.0.0",
+        "elm/json": "1.0.0 <= v < 2.0.0",
+        "elm/time": "1.0.0 <= v < 2.0.0",
+        "justinmimbs/date": "4.0.0 <= v < 5.0.0"
+    },
+    "test-dependencies": {
+        "elm-explorations/test": "2.0.0 <= v < 3.0.0"
+    }
+}

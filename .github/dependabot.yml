@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # Real target: main. Weekly bump of the pinned cally version triggers cally-bump.md.
+  - package-ecosystem: "npm"
+    directory: "/upstream"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "cally"
+
+  # Synthetic proof of cally-bump.md (SPEC.md section 8): this branch pins cally 0.9.1
+  # and lacks the two 0.9.2-only tests. Dependabot opens 0.9.1 -> 0.9.2 against it,
+  # the agent must port the week-number tests and stack a draft PR on top.
+  # Remove this entry once the proof has run.
+  - package-ecosystem: "npm"
+    directory: "/upstream"
+    target-branch: "synthetic/cally-0.9.1"
+    schedule:
+      interval: "daily"
+    allow:
+      - dependency-name: "cally"

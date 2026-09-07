@@ -1,0 +1,36 @@
+{
+  "name": "elm-cally-dev",
+  "private": true,
+  "description": "Dev tooling for the elm-cally package. The Elm package itself is elm.json.",
+  "scripts": {
+    "build": "elm make src/Cally/Date.elm src/Cally/Range.elm src/Cally/Multi.elm src/Cally/Month.elm src/Cally/SelectYear.elm src/Cally/SelectMonth.elm src/Cally/Heading.elm --output=/dev/null",
+    "test": "elm-test",
+    "review": "elm-review",
+    "format": "elm-format --yes src tests example/src tests-browser",
+    "format:check": "elm-format --validate src tests example/src tests-browser",
+    "docs": "elm make --docs=docs.json",
+    "upstream:fetch": "node upstream/scripts/fetch-upstream-src.mjs",
+    "upstream:list": "node upstream/scripts/list-upstream-tests.mjs",
+    "coverage:generate": "node upstream/scripts/generate-ported-tests.mjs",
+    "coverage:check": "node upstream/scripts/check-coverage.mjs",
+    "parts:capture": "node upstream/scripts/capture-parts.mjs && node upstream/scripts/generate-parts-fixture-elm.mjs && elm-format --yes tests/Tests/PartsFixture.elm",
+    "parts:elm": "node upstream/scripts/generate-parts-fixture-elm.mjs",
+    "parts:capture-elm": "node upstream/scripts/capture-elm-parts.mjs",
+    "parts:check": "node upstream/scripts/check-parts-parity.mjs",
+    "example:build": "cd example && elm make src/Main.elm --output=dist/main.js && cp ../cally.css dist/cally.css",
+    "test:browser": "bun run example:build && playwright test",
+    "ci": "bun run build && bun run format:check && bun run test && bun run review && bun run docs && bun run coverage:check && bun run parts:capture-elm && bun run parts:check"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "elm": "^0.19.1-6",
+    "elm-format": "^0.8.7",
+    "elm-review": "^2.13.5",
+    "elm-test": "^0.19.1-revision17",
+    "axe-core": "^4.10.0",
+    "@axe-core/playwright": "^4.10.0"
+  },
+  "trustedDependencies": [
+    "elmi-to-json"
+  ]
+}

@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.claude/
+elm-stuff/
+docs.json
+upstream/.cache/
+upstream/parts-elm.json
+tests-browser/parity/main.js
+example/dist/
+test-results/
+playwright-report/
+*.swp

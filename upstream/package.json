@@ -1,0 +1,8 @@
+{
+  "name": "elm-cally-upstream",
+  "private": true,
+  "description": "Pins the upstream cally version. Dependabot target only.",
+  "devDependencies": {
+    "cally": "0.9.2"
+  }
+}
