@@ -3,6 +3,6 @@
   "private": true,
   "description": "Pins the upstream cally version. Dependabot target only.",
   "devDependencies": {
-    "cally": "0.9.1"
+    "cally": "0.10.0"
   }
 }
